@@ -1,0 +1,272 @@
+{
+  "variant": "full",
+  "n_train": 460048,
+  "n_dev": 57506,
+  "n_test": 57507,
+  "anomaly_rate_test": 0.029283391587111133,
+  "n_features": 31,
+  "models": {
+    "always_normal": {
+      "accuracy": 0.9707166084128889,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "note": "predicts normal for every block: high accuracy, catches no failure"
+    },
+    "template_rule": {
+      "threshold": 0.5,
+      "precision": 1.0,
+      "recall": 0.2209026128266033,
+      "f1": 0.36186770428015563,
+      "tp": 372,
+      "fp": 0,
+      "fn": 1312,
+      "tn": 55823,
+      "alerts_per_1000_blocks": 6.468777714017424,
+      "share_of_normal_flagged": 0.0,
+      "accuracy": 0.9771853861269063,
+      "pr_auc": 0.24371722669969703,
+      "roc_auc": 0.6104513064133017,
+      "templates_used": [
+        "INFO dfs.DataNode$BlockReceiver | <IP>:Exception writing block <BLOCK> to mirror <IP>",
+        "INFO dfs.DataNode$BlockReceiver | Changing block file offset of block <BLOCK> from <NUM> to <NUM> meta file offset to <NUM>",
+        "INFO dfs.DataNode$BlockReceiver | Exception in receiveBlock for block <BLOCK> java.io.EOFException",
+        "INFO dfs.DataNode$BlockReceiver | Exception in receiveBlock for block <BLOCK> java.io.IOException: Connection reset by peer",
+        "INFO dfs.DataNode$BlockReceiver | Receiving empty packet for block <BLOCK>",
+        "INFO dfs.DataNode$DataXceiver | writeBlock <BLOCK> received exception java.io.EOFException",
+        "INFO dfs.DataNode$DataXceiver | writeBlock <BLOCK> received exception java.io.IOException: Connection reset by peer",
+        "INFO dfs.DataNode$DataXceiver | writeBlock <BLOCK> received exception java.io.IOException: Could not read from stream",
+        "INFO dfs.DataNode$PacketResponder | PacketResponder <BLOCK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<PATH> remote=<PATH> <NUM> millis timeout left.",
+        "INFO dfs.DataNode$PacketResponder | PacketResponder <BLOCK> <NUM> Exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=<PATH> remote=<PATH>",
+        "INFO dfs.DataNode$PacketResponder | PacketResponder <NUM> for block <BLOCK> Interrupted.",
+        "WARN dfs.PendingReplicationBlocks$PendingReplicationMonitor | PendingReplicationMonitor timed out block <BLOCK>"
+      ]
+    },
+    "logistic_regression": {
+      "at_0.5": {
+        "threshold": 0.5,
+        "precision": 0.9551900170164492,
+        "recall": 1.0,
+        "f1": 0.9770815201624601,
+        "tp": 1684,
+        "fp": 79,
+        "fn": 0,
+        "tn": 55744,
+        "alerts_per_1000_blocks": 30.657137391969673,
+        "share_of_normal_flagged": 0.001415187288393673
+      },
+      "at_dev_best_f1": {
+        "threshold": 0.6806441609395982,
+        "precision": 0.9551645856980704,
+        "recall": 0.9994061757719715,
+        "f1": 0.9767846778874056,
+        "tp": 1683,
+        "fp": 79,
+        "fn": 1,
+        "tn": 55744,
+        "alerts_per_1000_blocks": 30.639748204566402,
+        "share_of_normal_flagged": 0.001415187288393673
+      },
+      "pr_auc": 0.9811582955632688,
+      "roc_auc": 0.9995979402661526,
+      "accuracy_at_0.5": 0.9986262541951415
+    },
+    "gradient_boosting": {
+      "at_0.5": {
+        "threshold": 0.5,
+        "precision": 0.9935103244837759,
+        "recall": 1.0,
+        "f1": 0.9967445989937851,
+        "tp": 1684,
+        "fp": 11,
+        "fn": 0,
+        "tn": 55812,
+        "alerts_per_1000_blocks": 29.474672648547134,
+        "share_of_normal_flagged": 0.0001970513945864608
+      },
+      "at_dev_best_f1": {
+        "threshold": 0.9128185233747509,
+        "precision": 0.9935103244837759,
+        "recall": 1.0,
+        "f1": 0.9967445989937851,
+        "tp": 1684,
+        "fp": 11,
+        "fn": 0,
+        "tn": 55812,
+        "alerts_per_1000_blocks": 29.474672648547134,
+        "share_of_normal_flagged": 0.0001970513945864608
+      },
+      "pr_auc": 0.9999444204441744,
+      "roc_auc": 0.9999985798768528,
+      "accuracy_at_0.5": 0.999808718938564
+    },
+    "random_forest": {
+      "at_0.5": {
+        "threshold": 0.5,
+        "precision": 0.9510250569476082,
+        "recall": 0.9916864608076009,
+        "f1": 0.9709302325581395,
+        "tp": 1670,
+        "fp": 86,
+        "fn": 14,
+        "tn": 55737,
+        "alerts_per_1000_blocks": 30.535413080146764,
+        "share_of_normal_flagged": 0.0015405836304032388
+      },
+      "at_dev_best_f1": {
+        "threshold": 0.575403788781717,
+        "precision": 0.9680473372781065,
+        "recall": 0.9714964370546318,
+        "f1": 0.969768820391227,
+        "tp": 1636,
+        "fp": 54,
+        "fn": 48,
+        "tn": 55769,
+        "alerts_per_1000_blocks": 29.38772671153077,
+        "share_of_normal_flagged": 0.0009673432097880802
+      },
+      "pr_auc": 0.9911894154825016,
+      "roc_auc": 0.9997749503722807,
+      "accuracy_at_0.5": 0.9982610812596727,
+      "top_templates": [
+        {
+          "template": "WARN dfs.FSDataset | Unexpected error trying to delete block <BLOCK>. BlockInfo not found in volumeMap.",
+          "importance": 0.23942799528086547,
+          "blocks": 5345,
+          "anomaly_rate_when_present": 0.9590271281571562
+        },
+        {
+          "template": "INFO dfs.FSNamesystem | BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLOCK> size <NUM>",
+          "importance": 0.16121592633111886,
+          "blocks": 568854,
+          "anomaly_rate_when_present": 0.0186884508151476
+        },
+        {
+          "template": "INFO dfs.DataNode$PacketResponder | Received block <BLOCK> of size <NUM> from <PATH>",
+          "importance": 0.13238156313725213,
+          "blocks": 568854,
+          "anomaly_rate_when_present": 0.0186884508151476
+        },
+        {
+          "template": "INFO dfs.DataNode$DataXceiver | Receiving block <BLOCK> src: <PATH> dest: <PATH>",
+          "importance": 0.09976512137373787,
+          "blocks": 575061,
+          "anomaly_rate_when_present": 0.0292803719953187
+        },
+        {
+          "template": "INFO dfs.DataNode$PacketResponder | PacketResponder <NUM> for block <BLOCK> terminating",
+          "importance": 0.051838159893277294,
+          "blocks": 568880,
+          "anomaly_rate_when_present": 0.0187333005203206
+        },
+        {
+          "template": "WARN dfs.FSNamesystem | BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <BLOCK> on <IP> size <NUM>",
+          "importance": 0.04913600023944047,
+          "blocks": 974,
+          "anomaly_rate_when_present": 0.9969199178644764
+        },
+        {
+          "template": "INFO dfs.FSDataset | Deleting block <BLOCK> file <PATH>",
+          "importance": 0.04793274287367629,
+          "blocks": 466647,
+          "anomaly_rate_when_present": 0.0222716528767998
+        },
+        {
+          "template": "INFO dfs.FSNamesystem | BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <BLOCK> on <IP> size <NUM> But it does not belong to any file.",
+          "importance": 0.04394076992240446,
+          "blocks": 1259,
+          "anomaly_rate_when_present": 0.9904686258935664
+        }
+      ]
+    }
+  },
+  "pr_curves": {
+    "template_rule": {
+      "precision": [
+        0.029283391587111133
+      ],
+      "recall": [
+        1.0
+      ]
+    },
+    "logistic_regression": {
+      "precision": [
+        0.029283391587111133,
+        0.03597214508480369,
+        0.03795699409457693,
+        0.0418187687799548,
+        0.05232738798085886,
+        0.9578239608801956,
+        0.973421926910299,
+        0.9647404505386875,
+        0.9974619289340102,
+        0.994535519125683,
+        0.8571428571428571
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9305225653206651,
+        0.8699524940617577,
+        0.584916864608076,
+        0.4667458432304038,
+        0.2161520190023753,
+        0.0035629453681710215
+      ]
+    },
+    "gradient_boosting": {
+      "precision": [
+        0.029283391587111133,
+        0.02981744781061317,
+        0.08405710292502745,
+        0.8863157894736842,
+        0.9981992797118847,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9875296912114014,
+        0.9061757719714965,
+        0.8218527315914489,
+        0.7078384798099763,
+        0.024346793349168647
+      ]
+    },
+    "random_forest": {
+      "precision": [
+        0.029283391587111133,
+        0.15414187643020594,
+        0.5135712107349801,
+        0.7497773820124666,
+        0.9467422096317281,
+        0.9707529558182949,
+        0.9860279441117764,
+        0.9905660377358491,
+        0.9933259176863182,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9922802850356295,
+        0.9263657957244655,
+        0.8800475059382423,
+        0.6235154394299287,
+        0.5302850356294537,
+        0.23990498812351543
+      ]
+    }
+  },
+  "best_model": "gradient_boosting"
+}
